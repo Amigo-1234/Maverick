@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   }
 
   revalidateTag(CATALOG_TAG, "max"); // stock was reserved
-  const origin = request.headers.get("origin") || new URL(request.url).origin || config.siteUrl;
+  const origin = request.headers.get("origin") || config.siteUrl; // request.url is internal behind a proxy
   try {
     const full = await orderByNumber(order.number);
     const tx = await initializeTransaction({
