@@ -191,3 +191,49 @@ h1, h2, h3 { text-wrap: balance; }
 .btn-sm { padding: .45rem .7rem !important; font-size: 10.5px !important; }
 .panel { background: var(--paper); padding: 1.25rem; min-width: 0; }
 .panel-title { font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; line-height: 1; margin-bottom: 1rem; }
+
+/* ───────────── New drop: THANK GOD I'M FLY. (components/fly-drop.tsx) ───────────── */
+.fly-drop { --tx: 0; --ty: 0; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(100svh, 900px); transition: color .3s .2s; }
+.fly-stage { height: clamp(400px, calc(min(100svh, 900px) - 190px), 720px); }
+.fly-word { position: absolute; left: 3vw; right: 3vw; top: 80px; height: 42%; }
+.fly-shirt {
+  position: absolute; left: 50%; bottom: -7%; height: 79%; aspect-ratio: 735 / 640; max-width: 94vw; translate: -50% 0;
+  transition: transform .75s cubic-bezier(.2,.85,.2,1), opacity .3s; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .34));
+}
+.fly-shirt[data-at="gone"] { transform: translateY(-115%) rotate(-16deg) scale(.86); opacity: 0; transition: transform .6s cubic-bezier(.6,0,.9,.4), opacity .2s .4s; }
+.fly-shirt[data-at="next"] { transform: translateY(75%) rotate(13deg) scale(.86); opacity: 0; }
+.fly-tilt { position: absolute; inset: 0; perspective: 1100px; animation: fly-float 5.5s ease-in-out infinite; }
+.fly-turn { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--ty) * -10deg)) rotateY(calc(var(--tx) * 16deg)); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.fly-turn[data-back] { transform: rotateX(calc(var(--ty) * -10deg)) rotateY(calc(180deg + var(--tx) * 16deg)); }
+.fly-turn img { backface-visibility: hidden; }
+.fly-turn .fly-back { transform: rotateY(180deg); }
+@keyframes fly-float { 50% { transform: translateY(-12px) rotate(.8deg); } }
+
+.fly-panel { position: relative; z-index: 3; margin-top: auto; display: flex; flex-direction: column; gap: 1.25rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.fly-cta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.3rem; font-size: 14px; font-weight: 700; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: opacity .2s; }
+.fly-cta:hover { opacity: .82; }
+.fly-cta-line { box-shadow: inset 0 0 0 2px currentColor; cursor: pointer; }
+.fly-switch { display: flex; align-items: flex-end; gap: clamp(.9rem, 2.4vw, 2rem); }
+.fly-switch button { display: flex; flex-direction: column; gap: .5rem; min-height: 48px; justify-content: flex-end; padding-bottom: .5rem; border-bottom: 4px solid transparent; opacity: .58; cursor: pointer; font-size: 13px; font-weight: 600; text-align: left; transition: opacity .2s, border-color .2s; }
+.fly-switch button:hover { opacity: .8; }
+.fly-switch button[aria-pressed="true"] { opacity: 1; border-color: currentColor; }
+.fly-cta:focus-visible, .fly-switch button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; opacity: 1; }
+@media (min-width: 768px) { .fly-panel { flex-direction: row; align-items: flex-end; justify-content: space-between; padding-bottom: 2rem; }
+  /* stacked like the print, and clear of the floating WhatsApp button */
+  .fly-switch { flex-direction: column; align-items: flex-end; gap: .35rem; margin-bottom: 76px; }
+  .fly-switch button { flex-direction: row-reverse; align-items: center; gap: .9rem; padding: 0 .9rem 0 0; border-bottom: 0; border-right: 5px solid transparent; }
+  .fly-switch button span { opacity: 0; transition: opacity .2s; }
+  .fly-switch button[aria-pressed="true"] span, .fly-switch button:hover span, .fly-switch button:focus-visible span { opacity: 1; }
+}
+/* wide enough for the text and switch to sit either side of the shirt: keep the whole section on one screen */
+@media (min-width: 1200px) { .fly-panel { margin-top: -100px; } }
+@media (max-width: 767px) {
+  .fly-drop { min-height: 0; }
+  .fly-stage { height: min(112vw, 520px); }
+  .fly-word { height: 34%; top: 24px; }
+  .fly-shirt { height: auto; width: 90vw; max-width: 460px; bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly-tilt { animation: none; }
+  .fly-shirt, .fly-turn, .fly-drop { transition: none !important; }
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ClothingRailHero, type RailGarment } from "@/components/clothing-rail-hero";
+import { FlyDrop } from "@/components/fly-drop";
 import { ProductCard } from "@/components/product-card";
 import { fullName, type Product } from "@/lib/catalog";
 import { getStorefront } from "@/lib/server/store";
@@ -35,6 +36,8 @@ export default async function Home() {
           </div>
         }
       />
+
+      <FlyDrop products={products} />
 
       {/* Shop by category */}
       <section className="mx-auto max-w-7xl gutter py-16" aria-labelledby="cat-h">
