@@ -197,7 +197,7 @@ h1, h2, h3 { text-wrap: balance; }
 .fly-stage { height: clamp(400px, calc(min(100svh, 900px) - 190px), 720px); }
 .fly-word { position: absolute; left: 3vw; right: 3vw; top: 80px; height: 42%; }
 .fly-shirt {
-  position: absolute; left: 50%; bottom: -7%; height: 79%; aspect-ratio: 735 / 640; max-width: 94vw; translate: -50% 0;
+  position: absolute; left: 50%; bottom: -7%; height: 79%; aspect-ratio: 1175 / 925; max-width: 94vw; translate: -50% 0;
   transition: transform .75s cubic-bezier(.2,.85,.2,1), opacity .3s; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .34));
 }
 .fly-shirt[data-at="gone"] { transform: translateY(-115%) rotate(-16deg) scale(.86); opacity: 0; transition: transform .6s cubic-bezier(.6,0,.9,.4), opacity .2s .4s; }

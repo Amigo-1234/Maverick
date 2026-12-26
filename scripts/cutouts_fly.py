@@ -53,6 +53,6 @@ def main():
         A,B=trim(im,front),trim(rgb,back);s=min(800*.96/max(A.shape[1],B.shape[1]),1240*.9/max(A.shape[0],B.shape[0]))
         for n,p in(('front',A),('back',B)):
             f=p.astype('float32');f[...,:3]*=f[...,3:]/255;r=cv2.resize(f,(round(p.shape[1]*s),round(p.shape[0]*s)),interpolation=cv2.INTER_LANCZOS4 if s>1 else cv2.INTER_AREA);al=np.clip(r[...,3:],0,255);r=np.dstack([np.clip(r[...,:3]/np.maximum(al/255,1e-3),0,255),al])
-            o=np.zeros((1240,800,4),'uint8');x=(800-r.shape[1])//2;o[43:43+r.shape[0],x:x+r.shape[1]]=np.round(r);P=[cv2.IMWRITE_PNG_COMPRESSION,9];cv2.imwrite(OUT%(c,n),o,P);cv2.imwrite((OUT%(c,n)).replace('.png','-tight.png'),p,P)
+            o=np.zeros((1240,800,4),'uint8');x=(800-r.shape[1])//2;o[43:43+r.shape[0],x:x+r.shape[1]]=np.round(r);P=[cv2.IMWRITE_PNG_COMPRESSION,9];n=='back' and cv2.imwrite((OUT%(c,n)).replace('.png','-tight.png'),p,P)  # fronts now come from cutouts_fly_front.py
         print(c,A.shape,B.shape,round(s,3))
 main()
